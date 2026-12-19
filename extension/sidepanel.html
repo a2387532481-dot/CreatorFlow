@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreatorFlow AI 侧边栏</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>CreatorFlow AI</h1>
+        <p class="sub">网页灵感抓取 · 多 Agent 内容工厂</p>
+      </div>
+      <a href="http://localhost:3000" target="_blank" class="link-btn">打开画布 ↗</a>
+    </header>
+
+    <section class="card">
+      <div class="row-between">
+        <span class="label">1. 选题与网页上下文</span>
+        <button id="extractBtn" class="ghost-btn" type="button">⚡ 一键抓取当前网页</button>
+      </div>
+      <textarea id="topicInput" rows="3" placeholder="输入创作选题，或点击右上角抓取当前网页标题与正文..."></textarea>
+      <div id="sourceMeta" class="meta hidden"></div>
+      <div class="controls">
+        <input id="toneInput" type="text" value="硬核干货 + 真实踩坑" placeholder="语气风格" />
+        <select id="modeSelect">
+          <option value="demo">Demo 模拟</option>
+          <option value="live">Live 实盘</option>
+        </select>
+      </div>
+      <button id="startBtn" class="primary-btn" type="button">▶ 启动多 Agent 创作流</button>
+      <div id="errorBox" class="error hidden"></div>
+    </section>
+
+    <section id="pipelineCard" class="card hidden">
+      <div class="row-between">
+        <span class="label">2. 流水线状态</span>
+        <span id="costBadge" class="badge"></span>
+      </div>
+      <div id="nodeList" class="nodes"></div>
+    </section>
+
+    <section id="hitlCard" class="card hitl hidden">
+      <span class="label amber">3. Human-in-the-Loop · 请拍板选题角度</span>
+      <div id="angleList" class="angles"></div>
+      <input id="customInst" type="text" placeholder="可选补充指令（如：突出省本数据）" />
+      <button id="approveBtn" class="amber-btn" type="button">确认拍板并并行生成</button>
+    </section>
+
+    <section id="outputCard" class="card hidden">
+      <div class="row-between">
+        <div class="tabs">
+          <button class="tab" data-tab="ideas" type="button">思路</button>
+          <button class="tab active" data-tab="xhs" type="button">小红书</button>
+          <button class="tab" data-tab="wechat" type="button">公众号</button>
+          <button class="tab" data-tab="bilibili" type="button">B站</button>
+          <button class="tab" data-tab="judge" type="button">质检</button>
+        </div>
+        <button id="copyBtn" class="ghost-btn" type="button">复制</button>
+      </div>
+      <pre id="outputText" class="output"></pre>
+    </section>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
